@@ -1,0 +1,102 @@
+<!-- SCRATCH TO REVEAL ₹1 OFFER — FIXED COMPLETE VERSION -->
+<div id="tb-scratch" style="width:620px;height:280px;position:relative;border-radius:20px;overflow:hidden;background:#fff4e1;box-shadow:0 14px 34px rgba(0,0,0,0.15);">
+  
+  <!-- Logo -->
+  <img src="https://cdn.testbook.com/1763306859559-Supar%20Pass%20LIVE-3%20%282%29.svg/1763306861.svg%2Bxml"
+       style="position:absolute;top:14px;left:14px;width:48px;background:#fff;padding:6px;border-radius:12px;" />
+
+  <!-- Revealed Content -->
+  <div id="scratchContent" style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;z-index:2;position:relative;padding:10px;text-align:center;">
+
+    <div style="font-size:26px;font-weight:800;color:#ff5a1f;">
+      🎉 You Unlocked the Offer!
+    </div>
+
+    <div style="font-size:18px;font-weight:600;color:#333;margin-top:-4px;">
+      SuperPass Live for Only ₹1
+    </div>
+
+    <!-- Highlighted content -->
+    <div style="font-size:13px;color:#5a3a1c;max-width:420px;line-height:1.45;margin-top:-2px;font-weight:600;">
+      ✔ Courses for 375+ Exams · ✔ Live & Rec. Classes · ✔ Mock Tests<br>
+      ✔ Practice Ques. · ✔ Study Notes · ✔ PYQs
+    </div>
+
+    <!-- CTA -->
+    <a id="scratchCTA" href="https://testbk.co/1f9wk" target="_blank"
+       style="pointer-events:none;opacity:0.3;background:#ff5a1f;color:#fff;padding:10px 22px;border-radius:50px;font-weight:700;text-decoration:none;box-shadow:0 8px 22px rgba(255,90,31,0.45);transition:0.3s;margin-top:4px;">
+       Start ₹1 Trial
+    </a>
+  </div>
+
+  <!-- Scratch Layer -->
+  <canvas id="scratchCanvas" width="620" height="280"
+          style="position:absolute;top:0;left:0;cursor:pointer;z-index:3;"></canvas>
+</div>
+
+<script>
+(function(){
+  const canvas = document.getElementById("scratchCanvas");
+  const ctx = canvas.getContext("2d");
+  const CTA = document.getElementById("scratchCTA");
+
+  // Fill scratch layer
+  ctx.fillStyle = "#ff9c4a";
+  ctx.fillRect(0,0,620,280);
+
+  ctx.fillStyle = "#fff";
+  ctx.font = "bold 30px sans-serif";
+  ctx.fillText("Scratch to Reveal ₹1 Offer", 140, 150);
+
+  let scratching = false;
+
+  function start() { scratching = true; }
+  function end() { scratching = false; }
+
+  // Detect removal percentage
+  function getClearedPercent() {
+    const pixels = ctx.getImageData(0,0,canvas.width,canvas.height).data;
+    let cleared = 0;
+    for (let i = 3; i < pixels.length; i += 4) {
+      if (pixels[i] === 0) cleared++;
+    }
+    return (cleared / (canvas.width * canvas.height)) * 100;
+  }
+
+  canvas.addEventListener("mousedown", start);
+  canvas.addEventListener("mouseup", end);
+  canvas.addEventListener("mouseleave", end);
+
+  canvas.addEventListener("touchstart", start);
+  canvas.addEventListener("touchend", end);
+
+  function scratch(e){
+    if(!scratching) return;
+
+    const rect = canvas.getBoundingClientRect();
+    const x = (e.clientX || e.touches[0].clientX) - rect.left;
+    const y = (e.clientY || e.touches[0].clientY) - rect.top;
+
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.beginPath();
+    ctx.arc(x,y,30,0,Math.PI*2);
+    ctx.fill();
+
+    if (getClearedPercent() > 20) revealAll();
+  }
+
+  canvas.addEventListener("mousemove", scratch);
+  canvas.addEventListener("touchmove", scratch);
+
+  function revealAll(){
+    canvas.style.transition = "opacity .6s ease-out";
+    canvas.style.opacity = 0;
+
+    setTimeout(()=> canvas.remove(), 600);
+
+    // FIXED BUG: Set correct property
+    CTA.style.pointerEvents = "auto";
+    CTA.style.opacity = 1;
+  }
+})();
+</script>
